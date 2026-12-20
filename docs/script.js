@@ -224,8 +224,9 @@
     });
     const projectTrack = document.getElementById('project-track');
     if (firstMatch && projectTrack) {
+      const padLeft = parseFloat(getComputedStyle(projectTrack).paddingLeft) || 0;
       projectTrack.scrollTo({
-        left: Math.max(0, firstMatch.offsetLeft - projectTrack.offsetLeft),
+        left: Math.max(0, firstMatch.offsetLeft - projectTrack.offsetLeft - padLeft),
         behavior: reducedMotion ? 'auto' : 'smooth'
       });
     }
@@ -450,7 +451,8 @@
 
     function stepSize() {
       if (!cards.length) return 340;
-      return cards[0].getBoundingClientRect().width + 20;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 20;
+      return cards[0].getBoundingClientRect().width + gap;
     }
 
     function syncTrackUI() {
@@ -645,4 +647,13 @@
       });
     }
   }
+
+  /* Reactive cursor spotlight on Hobby cards (home page only) */
+  document.querySelectorAll('.hobby-card').forEach(function (card) {
+    card.addEventListener('pointermove', function (event) {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--hx', (event.clientX - rect.left).toFixed(1) + 'px');
+      card.style.setProperty('--hy', (event.clientY - rect.top).toFixed(1) + 'px');
+    });
+  });
 }());
