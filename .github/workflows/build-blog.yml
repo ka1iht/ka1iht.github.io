@@ -1,0 +1,60 @@
+name: Build Blog
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/blog/**"
+      - "templates/**"
+      - "scripts/build_blog.py"
+      - "tests/**"
+      - ".github/workflows/build-blog.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "content/blog/**"
+      - "templates/**"
+      - "scripts/build_blog.py"
+      - "tests/**"
+      - ".github/workflows/build-blog.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: build-blog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run blog generator tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Validate posts and generate static blog
+        run: python3 scripts/build_blog.py
+
+      - name: Commit generated blog output
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/blog docs/index.html docs/sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No generated blog changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(blog): rebuild generated blog output"
+          git push
