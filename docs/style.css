@@ -330,7 +330,7 @@ h1 em, h2 em { color: var(--accent); font-style: normal; }
 .hobbies-label { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--muted); font: 500 11.5px/1.2 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
 .hobbies-label--gaming img { display: block; width: 14px; height: 14px; }
 .hobby-grid { display: grid; gap: 16px; }
-.hobby-grid--sports { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hobby-grid--sports { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hobby-grid--games { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .hobby-grid:hover .hobby-card { opacity: .62; }
 .hobby-grid .hobby-card:hover { opacity: 1; }
@@ -447,7 +447,7 @@ h1 em, h2 em { color: var(--accent); font-style: normal; }
   .project { flex: 0 0 46%; }
   .timeline li { grid-template-columns: .75fr 1.1fr 1fr; gap: 20px; }
   .about-top { grid-template-columns: 1fr; gap: 28px; }
-  .hobby-grid--sports { grid-template-columns: 1fr; }
+  .hobby-grid--sports { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hobby-grid--games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .post-row__link { grid-template-columns: .75fr 1.5fr auto; gap: 20px; }
 }
@@ -486,7 +486,7 @@ h1 em, h2 em { color: var(--accent); font-style: normal; }
   .timeline li { display: grid; grid-template-columns: 1fr; gap: 7px; padding-block: 22px; }
   .timeline__date { margin-bottom: 8px; }
   .timeline__detail { margin-top: 8px; }
-  .hobby-grid--games { grid-template-columns: 1fr; }
+  .hobby-grid--sports, .hobby-grid--games { grid-template-columns: 1fr; }
   .contact { padding-block: 78px; }
   .contact h2 { font-size: clamp(51px, 15vw, 78px); }
   .site-footer { display: block; }
