@@ -70,9 +70,15 @@
   });
 
   if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+    const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSchemeChange = function () {
       if (root.dataset.theme === 'system') syncThemeColor('system');
-    });
+    };
+    if (colorSchemeQuery.addEventListener) {
+      colorSchemeQuery.addEventListener('change', onSchemeChange);
+    } else if (colorSchemeQuery.addListener) {
+      colorSchemeQuery.addListener(onSchemeChange);
+    }
   }
 
   window.addEventListener('storage', function (event) {
@@ -110,7 +116,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px 40px 0px' });
     revealSections.forEach(function (sec) {
       if (sec.getBoundingClientRect().top < window.innerHeight * 0.95) {
         sec.classList.add('is-in');
