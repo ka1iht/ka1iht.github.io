@@ -656,4 +656,62 @@
       card.style.setProperty('--hy', (event.clientY - rect.top).toFixed(1) + 'px');
     });
   });
+
+  /* Interactive 3-photo portrait card switcher (About section) */
+  const portraitCard = document.getElementById('portrait-card');
+  if (portraitCard) {
+    const portraitStage = document.getElementById('portrait-stage');
+    const slides = Array.from(portraitCard.querySelectorAll('.portrait-slide'));
+    const thumbs = Array.from(portraitCard.querySelectorAll('.portrait-thumb'));
+    const counterEl = document.getElementById('portrait-counter');
+    const labelEl = document.getElementById('portrait-label');
+    const captionEl = document.getElementById('portrait-caption');
+    const totalStr = String(slides.length).padStart(2, '0');
+    let activeIndex = 0;
+
+    function showSlide(nextIdx) {
+      if (!slides.length) return;
+      activeIndex = ((nextIdx % slides.length) + slides.length) % slides.length;
+      const activeSlide = slides[activeIndex];
+
+      slides.forEach(function (slide, idx) {
+        slide.classList.toggle('is-active', idx === activeIndex);
+      });
+      thumbs.forEach(function (thumb, idx) {
+        const isCurrent = idx === activeIndex;
+        thumb.classList.toggle('is-active', isCurrent);
+        thumb.setAttribute('aria-pressed', String(isCurrent));
+      });
+
+      if (counterEl) counterEl.textContent = String(activeIndex + 1).padStart(2, '0') + ' / ' + totalStr;
+      if (labelEl) labelEl.textContent = activeSlide.dataset.label || '';
+      if (captionEl) captionEl.textContent = activeSlide.dataset.caption || '';
+      if (portraitStage) {
+        portraitStage.setAttribute('aria-label', 'Cycle portrait photos (currently ' + (activeIndex + 1) + ' of ' + slides.length + ')');
+      }
+    }
+
+    if (portraitStage) {
+      portraitStage.addEventListener('click', function () {
+        showSlide(activeIndex + 1);
+      });
+      portraitStage.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          showSlide(activeIndex + 1);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showSlide(activeIndex - 1);
+        }
+      });
+    }
+
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener('click', function () {
+        showSlide(Number(thumb.dataset.slide));
+      });
+    });
+
+    showSlide(0);
+  }
 }());
