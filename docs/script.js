@@ -516,9 +516,26 @@
     const noteEl = document.getElementById('toolkit-note');
     const filterBtns = Array.from(document.querySelectorAll('.toolkit-filter'));
     const shuffleBtn = document.getElementById('toolkit-shuffle');
+    const shuffleSvg = shuffleBtn ? shuffleBtn.querySelector('.toolkit-shuffle__svg') : null;
+    const flexQuery = window.matchMedia('(max-width: 980px)');
     const defaultName = 'hover-any-sticker';
     const defaultNote = 'Hover or click any icon above to inspect how I use it — or hit Re-splatter to remix the layout.';
     let pinned = null;
+    let shuffleTimer = null;
+    let spinCount = 0;
+
+    function resetStickerOffsets() {
+      stickers.forEach(function (sticker) {
+        sticker.style.setProperty('--dx', '0px');
+        sticker.style.setProperty('--dy', '0px');
+      });
+    }
+
+    if (typeof flexQuery.addEventListener === 'function') {
+      flexQuery.addEventListener('change', resetStickerOffsets);
+    } else if (typeof flexQuery.addListener === 'function') {
+      flexQuery.addListener(resetStickerOffsets);
+    }
 
     function showReadout(sticker) {
       if (!sticker) {
@@ -577,7 +594,7 @@
       stage.style.setProperty('--sx', px + 'px');
       stage.style.setProperty('--sy', py + 'px');
 
-      if (reducedMotion || window.innerWidth <= 760) return;
+      if (reducedMotion || flexQuery.matches) return;
 
       stickers.forEach(function (sticker) {
         if (sticker.matches(':hover') || sticker === pinned) {
@@ -622,33 +639,137 @@
       });
     });
 
-    // Staggered 5-4-5-4 brick Re-splatter shuffle (funky organic layout without unreadable overlaps)
+    // Staggered 6x6 Re-splatter shuffle (desktop absolute + FLIP DOM shuffle for flex-wrap viewports)
     if (shuffleBtn) {
       shuffleBtn.addEventListener('click', function () {
-        const rowLayouts = [
-          { y: 16, xs: [12, 31, 50, 69, 88] },
-          { y: 39, xs: [19, 40, 61, 82] },
-          { y: 62, xs: [12, 31, 50, 69, 88] },
-          { y: 84, xs: [19, 40, 61, 82] }
-        ];
-        const slots = [];
-        rowLayouts.forEach(function (row) {
-          row.xs.forEach(function (x) { slots.push({ x: x, y: row.y }); });
-        });
-        for (let i = slots.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          const tmp = slots[i];
-          slots[i] = slots[j];
-          slots[j] = tmp;
+        if (shuffleSvg && !reducedMotion) {
+          spinCount += 1;
+          shuffleSvg.style.transform = 'rotate(' + (spinCount * 360) + 'deg)';
         }
-        stickers.forEach(function (sticker, idx) {
-          const slot = slots[idx % slots.length];
-          const jitterX = (Math.random() - 0.5) * 4;
-          const jitterY = (Math.random() - 0.5) * 7;
-          const rot = ((Math.random() - 0.5) * 20).toFixed(1);
-          sticker.style.setProperty('--x', Math.min(89, Math.max(11, slot.x + jitterX)).toFixed(1) + '%');
-          sticker.style.setProperty('--y', Math.min(86, Math.max(14, slot.y + jitterY)).toFixed(1) + '%');
+
+        const isFlexLayout = flexQuery.matches || (stickers[0] && getComputedStyle(stickers[0]).position === 'static');
+
+        const rowLayouts = [
+          { y: 10, xs: [10, 26, 42, 58, 74, 90] },
+          { y: 26, xs: [11, 27, 43, 57, 73, 89] },
+          { y: 42, xs: [10, 26, 42, 58, 74, 90] },
+          { y: 58, xs: [11, 27, 43, 57, 73, 89] },
+          { y: 74, xs: [10, 26, 42, 58, 74, 90] },
+          { y: 90, xs: [11, 27, 43, 57, 73, 89] }
+        ];
+        const innerSlots = [];
+        const outerSlots = [];
+        rowLayouts.forEach(function (row) {
+          row.xs.forEach(function (x, colIdx) {
+            const slot = { x: x, y: row.y };
+            if (colIdx === 0 || colIdx === row.xs.length - 1) {
+              outerSlots.push(slot);
+            } else {
+              innerSlots.push(slot);
+            }
+          });
+        });
+        function shuffle(arr) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+          }
+        }
+        shuffle(innerSlots);
+        shuffle(outerSlots);
+
+        const sorted = stickers.slice().sort(function (a, b) {
+          return (b.dataset.tool || '').length - (a.dataset.tool || '').length;
+        });
+        const wideCount = Math.min(innerSlots.length, sorted.length);
+        const wideStickers = sorted.slice(0, wideCount);
+        const shortStickers = sorted.slice(wideCount);
+        const assignedSlots = innerSlots.slice(0, wideCount).concat(outerSlots);
+        const orderedStickers = wideStickers.concat(shortStickers);
+
+        if (isFlexLayout) {
+          const before = new Map();
+          if (!reducedMotion) {
+            stickers.forEach(function (sticker) {
+              before.set(sticker, sticker.getBoundingClientRect());
+            });
+          }
+
+          orderedStickers.forEach(function (sticker, idx) {
+            const slot = assignedSlots[idx % assignedSlots.length];
+            const jitterX = (Math.random() - 0.5) * 3;
+            const jitterY = (Math.random() - 0.5) * 5;
+            const rot = ((Math.random() - 0.5) * 16).toFixed(1);
+            sticker.style.setProperty('--x', Math.min(91, Math.max(9, slot.x + jitterX)).toFixed(1) + '%');
+            sticker.style.setProperty('--y', Math.min(92, Math.max(8, slot.y + jitterY)).toFixed(1) + '%');
+            sticker.style.setProperty('--rot', rot + 'deg');
+          });
+
+          const domOrder = stickers.slice();
+          const prevFirst = stage.firstElementChild;
+          shuffle(domOrder);
+          if (domOrder.length > 1 && domOrder[0] === prevFirst) {
+            shuffle(domOrder);
+          }
+
+          const frag = document.createDocumentFragment();
+          domOrder.forEach(function (sticker) {
+            frag.appendChild(sticker);
+          });
+          stage.appendChild(frag);
+
+          if (!reducedMotion) {
+            stickers.forEach(function (sticker) {
+              sticker.style.transition = 'none';
+              sticker.style.setProperty('--dx', '0px');
+              sticker.style.setProperty('--dy', '0px');
+            });
+
+            const after = new Map();
+            stickers.forEach(function (sticker) {
+              after.set(sticker, sticker.getBoundingClientRect());
+            });
+
+            stickers.forEach(function (sticker) {
+              const prev = before.get(sticker);
+              const next = after.get(sticker);
+              if (prev && next) {
+                sticker.style.setProperty('--dx', (prev.left - next.left).toFixed(1) + 'px');
+                sticker.style.setProperty('--dy', (prev.top - next.top).toFixed(1) + 'px');
+              }
+            });
+
+            void stage.offsetHeight;
+
+            if (shuffleTimer) window.clearTimeout(shuffleTimer);
+            stage.classList.add('is-shuffling');
+            stickers.forEach(function (sticker) {
+              sticker.style.transition = '';
+              sticker.style.setProperty('--dx', '0px');
+              sticker.style.setProperty('--dy', '0px');
+            });
+            shuffleTimer = window.setTimeout(function () {
+              stage.classList.remove('is-shuffling');
+              shuffleTimer = null;
+            }, 460);
+          } else {
+            resetStickerOffsets();
+          }
+          return;
+        }
+
+        orderedStickers.forEach(function (sticker, idx) {
+          const slot = assignedSlots[idx % assignedSlots.length];
+          const jitterX = (Math.random() - 0.5) * 3;
+          const jitterY = (Math.random() - 0.5) * 5;
+          const rot = ((Math.random() - 0.5) * 16).toFixed(1);
+          sticker.style.setProperty('--x', Math.min(91, Math.max(9, slot.x + jitterX)).toFixed(1) + '%');
+          sticker.style.setProperty('--y', Math.min(92, Math.max(8, slot.y + jitterY)).toFixed(1) + '%');
           sticker.style.setProperty('--rot', rot + 'deg');
+          sticker.style.setProperty('--dx', '0px');
+          sticker.style.setProperty('--dy', '0px');
         });
       });
     }

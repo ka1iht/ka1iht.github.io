@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="style.css?v=3" rel="stylesheet">
+    <link href="style.css?v=6" rel="stylesheet">
     <script>
       /* Set the saved preference before the page paints to avoid a theme flash. */
       try {
@@ -47,7 +47,6 @@
 
         <nav class="main-nav" aria-label="Main navigation">
           <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
           <a href="blog/">Blog</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
@@ -241,47 +240,6 @@
         </div>
       </section>
 
-      <section id="experience" class="section section--line section--compact shell reveal" aria-labelledby="experience-title">
-        <div class="experience-head">
-          <div class="section-heading section-heading--compact">
-            <p class="eyebrow">Experience <span>(05)</span></p>
-            <h2 id="experience-title">Where I’ve <em>worked.</em></h2>
-          </div>
-          <div class="experience-actions">
-            <a class="button button--filled button--sm" href="https://r1702rsvuerzrlnq.public.blob.vercel-storage.com/resume/Thilak_Jayachandran_Resume-pw0PWPM5F3oDolDyuEZvaOzuMX6Xln.pdf" target="_blank" rel="noreferrer">Preview Resume <span aria-hidden="true">↗</span></a>
-            <a class="button button--ghost button--sm" href="https://r1702rsvuerzrlnq.public.blob.vercel-storage.com/resume/Thilak_Jayachandran_Resume-pw0PWPM5F3oDolDyuEZvaOzuMX6Xln.pdf?download=1" download="Thilak_Jayachandran_Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-
-        <ol class="timeline timeline--compact">
-          <li>
-            <span class="timeline__logo"><img src="assets/icons/cbre.svg" alt="CBRE" loading="lazy"></span>
-            <div class="timeline__role"><h3>Senior Software Engineer</h3><p>CBRE · Toronto, ON</p></div>
-            <div class="timeline__date">Mar 2026 — now</div>
-          </li>
-          <li>
-            <span class="timeline__logo"><img src="assets/icons/cbre.svg" alt="CBRE" loading="lazy"></span>
-            <div class="timeline__role"><h3>Software Engineer</h3><p>CBRE · Richardson, TX</p></div>
-            <div class="timeline__date">Feb 2024 — Mar 2026</div>
-          </li>
-          <li>
-            <span class="timeline__logo"><img class="timeline__logo--invert" src="assets/icons/anblicks.webp" alt="Anblicks" loading="lazy"></span>
-            <div class="timeline__role"><h3>Cloud Engineer</h3><p>Anblicks · Dallas, TX</p></div>
-            <div class="timeline__date">Jul 2023 — Jan 2024</div>
-          </li>
-          <li>
-            <span class="timeline__logo"><img src="assets/icons/cbre.svg" alt="CBRE" loading="lazy"></span>
-            <div class="timeline__role"><h3>Software Engineering Intern</h3><p>CBRE · Richardson, TX</p></div>
-            <div class="timeline__date">Jun 2022 — Aug 2022</div>
-          </li>
-          <li>
-            <span class="timeline__logo"><img src="assets/icons/q4-associates.png" alt="Q4 Associates Limited" loading="lazy"></span>
-            <div class="timeline__role"><h3>Digital Workforce Specialist</h3><p>Q4 Associates Limited · Chennai, India</p></div>
-            <div class="timeline__date">Oct 2019 — Jul 2021</div>
-          </li>
-        </ol>
-      </section>
-
       <section id="writing" class="section section--line shell reveal" aria-labelledby="writing-title">
         <div class="section-heading">
           <p class="eyebrow">Writing <span>(<span data-post-count>00</span>)</span></p>
@@ -301,7 +259,7 @@
       <section id="about" class="section section--line shell about-section reveal" aria-labelledby="about-title">
         <div class="about-top">
           <div class="section-heading section-heading--compact">
-            <p class="eyebrow">Skills, Tools &amp; Credentials <span>(18)</span></p>
+            <p class="eyebrow">Skills, Tools &amp; Credentials <span>(36)</span></p>
             <h2 id="about-title">A practical toolkit<br>for <em>complex systems.</em></h2>
           </div>
 
@@ -322,7 +280,7 @@
         <div class="toolkit-board" id="toolkit-board">
           <div class="toolkit-toolbar">
             <div class="toolkit-filters" role="group" aria-label="Filter skills by category">
-              <button class="toolkit-filter is-active" type="button" data-cat="all">All (18)</button>
+              <button class="toolkit-filter is-active" type="button" data-cat="all">All (36)</button>
               <button class="toolkit-filter" type="button" data-cat="ai">AI &amp; Agents</button>
               <button class="toolkit-filter" type="button" data-cat="cloud">Cloud &amp; DevOps</button>
               <button class="toolkit-filter" type="button" data-cat="code">Code &amp; Web</button>
@@ -332,94 +290,190 @@
           </div>
 
           <div class="toolkit-stage" id="toolkit-stage" aria-label="Interactive splattered developer tools">
-            <button class="sticker sticker--pill" type="button" data-cat="code" data-tool="Python" data-note="Core language across local-llm-server, py-langchain, kafka-elk, ML models, and backend APIs." style="--x: 12%; --y: 16%; --rot: -7deg; --brand: #3776ab;">
-              <img src="assets/icons/python.svg" alt="" width="22" height="22">
-              <span>Python</span>
-            </button>
-
-            <button class="sticker sticker--tag" type="button" data-cat="cloud" data-tool="AWS" data-note="Cloud services, serverless APIs, Bedrock agents, IAM guardrails, and automated backups." style="--x: 31%; --y: 15%; --rot: 5deg; --brand: #ff9900;">
+            <!-- Row 1 -->
+            <button class="sticker sticker--tag" type="button" data-cat="cloud" data-tool="AWS" data-note="Cloud services, serverless APIs, Bedrock agents, IAM guardrails, and automated backups." style="--x: 10%; --y: 10%; --rot: -5deg; --brand: #ff9900;">
               <img src="assets/icons/aws.svg" alt="" width="22" height="22">
               <span>AWS</span>
             </button>
 
-            <button class="sticker" type="button" data-cat="cloud" data-tool="Google Cloud" data-note="Multi-project landing zones, keyless Workload Identity Federation, Vertex AI, and BigQuery." style="--x: 50%; --y: 17%; --rot: -4deg; --brand: #4285f4;">
-              <img src="assets/icons/gcp.svg" alt="" width="22" height="22">
-              <span>GCP</span>
+            <button class="sticker sticker--pill" type="button" data-cat="cloud" data-tool="GitHub Actions" data-note="CI/CD pipelines for automated testing, blog validation, and GitHub Pages publishing." style="--x: 26%; --y: 10%; --rot: 4deg; --brand: #2088ff;">
+              <img src="assets/icons/githubactions.svg" alt="" width="22" height="22">
+              <span>GitHub Actions</span>
             </button>
 
-            <button class="sticker sticker--pill" type="button" data-cat="cloud" data-tool="Azure" data-note="High-availability data gateways, Foundry models, and Azure DevOps automation." style="--x: 69%; --y: 14%; --rot: 7deg; --brand: #0078d4;">
-              <img src="assets/icons/azure.svg" alt="" width="22" height="22">
-              <span>Azure</span>
-            </button>
-
-            <button class="sticker sticker--tag" type="button" data-cat="ai" data-tool="LangChain" data-note="Powers agentic and multimodal RAG workflows in my py-langchain repository." style="--x: 87%; --y: 18%; --rot: -6deg; --brand: #10b981;">
+            <button class="sticker sticker--tag" type="button" data-cat="ai" data-tool="LangChain" data-note="Powers agentic and multimodal RAG workflows in my py-langchain repository." style="--x: 42%; --y: 10%; --rot: -4deg; --brand: #10b981;">
               <img src="assets/icons/langchain.svg" alt="" width="22" height="22">
               <span>LangChain</span>
             </button>
 
-            <button class="sticker" type="button" data-cat="ai" data-tool="LangGraph" data-note="Stateful multi-step AI agent orchestration, tool calling, and structured retrieval." style="--x: 19%; --y: 39%; --rot: 6deg; --brand: #0ea5e9;">
-              <img src="assets/icons/langgraph.svg" alt="" width="22" height="22">
-              <span>LangGraph</span>
-            </button>
-
-            <button class="sticker sticker--tag" type="button" data-cat="cloud" data-tool="Terraform" data-note="Reusable HCL modules, cloud state management, and infrastructure-as-code workflows." style="--x: 40%; --y: 38%; --rot: -8deg; --brand: #844fba;">
-              <img src="assets/icons/terraform.svg" alt="" width="22" height="22">
-              <span>Terraform</span>
-            </button>
-
-            <button class="sticker sticker--pill" type="button" data-cat="cloud" data-tool="Kubernetes" data-note="Container orchestration for developer workspaces and resilient production services." style="--x: 61%; --y: 40%; --rot: 4deg; --brand: #326ce5;">
+            <button class="sticker sticker--pill" type="button" data-cat="cloud" data-tool="Kubernetes" data-note="Container orchestration for developer workspaces and resilient production services." style="--x: 58%; --y: 10%; --rot: 5deg; --brand: #326ce5;">
               <img src="assets/icons/kubernetes.svg" alt="" width="22" height="22">
               <span>Kubernetes</span>
             </button>
 
-            <button class="sticker" type="button" data-cat="cloud" data-tool="Docker" data-note="Reproducible container environments for microservices, streaming stacks, and AI tools." style="--x: 82%; --y: 39%; --rot: -5deg; --brand: #2496ed;">
-              <img src="assets/icons/docker.svg" alt="" width="22" height="22">
-              <span>Docker</span>
+            <button class="sticker sticker--pill" type="button" data-cat="code" data-tool="Python" data-note="Core language across local-llm-server, py-langchain, kafka-elk, ML models, and backend APIs." style="--x: 74%; --y: 10%; --rot: -6deg; --brand: #3776ab;">
+              <img src="assets/icons/python.svg" alt="" width="22" height="22">
+              <span>Python</span>
             </button>
 
-            <button class="sticker sticker--pill" type="button" data-cat="code" data-tool="FastAPI" data-note="High-throughput Python APIs, auth flows, and clean OpenAPI-backed developer portals." style="--x: 12%; --y: 62%; --rot: 7deg; --brand: #009688;">
-              <img src="assets/icons/fastapi.svg" alt="" width="22" height="22">
-              <span>FastAPI</span>
+            <button class="sticker" type="button" data-cat="cloud" data-tool="Google Cloud" data-note="Multi-project landing zones, keyless Workload Identity Federation, Vertex AI, and BigQuery." style="--x: 90%; --y: 10%; --rot: 5deg; --brand: #4285f4;">
+              <img src="assets/icons/gcp.svg" alt="" width="22" height="22">
+              <span>GCP</span>
             </button>
 
-            <button class="sticker" type="button" data-cat="code" data-tool="React" data-note="Interactive web interfaces for internal portals, dashboards, and developer tooling." style="--x: 31%; --y: 61%; --rot: -6deg; --brand: #06b6d4;">
-              <img src="assets/icons/react.svg" alt="" width="22" height="22">
-              <span>React</span>
+            <!-- Row 2 -->
+            <button class="sticker sticker--tag" type="button" data-cat="code" data-tool="uv" data-note="Fast Python dependency and lockfile management powering local-llm-server." style="--x: 11%; --y: 26%; --rot: 6deg; --brand: #de5fe9;">
+              <img src="assets/icons/uv.svg" alt="" width="22" height="22">
+              <span>uv</span>
             </button>
 
-            <button class="sticker sticker--tag" type="button" data-cat="code" data-tool="Streamlit" data-note="Rapid interactive Python UI for agentic RAG prototypes in py-langchain." style="--x: 50%; --y: 63%; --rot: 5deg; --brand: #ff4b4b;">
-              <img src="assets/icons/streamlit.svg" alt="" width="22" height="22">
-              <span>Streamlit</span>
-            </button>
-
-            <button class="sticker sticker--pill" type="button" data-cat="ai" data-tool="PyTorch" data-note="Deep learning and computer vision classifiers (AlexNet, ResNet, VGG) in my ML repos." style="--x: 69%; --y: 61%; --rot: -7deg; --brand: #ee4c2c;">
-              <img src="assets/icons/pytorch.svg" alt="" width="22" height="22">
-              <span>PyTorch</span>
-            </button>
-
-            <button class="sticker sticker--tag" type="button" data-cat="ai" data-tool="MCP" data-note="Model Context Protocol connectors linking LLMs to structured enterprise and dev tools." style="--x: 88%; --y: 62%; --rot: 6deg; --brand: #df5b36;">
-              <img src="assets/icons/mcp.svg" alt="" width="22" height="22">
-              <span>MCP</span>
-            </button>
-
-            <button class="sticker" type="button" data-cat="data" data-tool="Apache Kafka" data-note="Real-time event producers and consumers driving streaming pipelines in kafka-elk." style="--x: 19%; --y: 84%; --rot: -5deg; --brand: #e85d04;">
-              <img src="assets/icons/kafka.svg" alt="" width="22" height="22">
-              <span>Kafka</span>
-            </button>
-
-            <button class="sticker sticker--pill" type="button" data-cat="data" data-tool="Elasticsearch" data-note="Full-text indexing and Kibana visualization in the kafka-elk real-time analytics stack." style="--x: 40%; --y: 85%; --rot: 4deg; --brand: #00bfb3;">
+            <button class="sticker sticker--pill" type="button" data-cat="data" data-tool="Elasticsearch" data-note="Full-text indexing and Kibana visualization in the kafka-elk real-time analytics stack." style="--x: 27%; --y: 26%; --rot: -4deg; --brand: #00bfb3;">
               <img src="assets/icons/elasticsearch.svg" alt="" width="22" height="22">
               <span>Elasticsearch</span>
             </button>
 
-            <button class="sticker sticker--tag" type="button" data-cat="data" data-tool="PostgreSQL" data-note="Relational data modeling plus pgvector embeddings for semantic search and RAG." style="--x: 61%; --y: 84%; --rot: -6deg; --brand: #4169e1;">
+            <button class="sticker sticker--tag" type="button" data-cat="cloud" data-tool="Terraform" data-note="Reusable HCL modules, cloud state management, and infrastructure-as-code workflows." style="--x: 43%; --y: 26%; --rot: 5deg; --brand: #844fba;">
+              <img src="assets/icons/terraform.svg" alt="" width="22" height="22">
+              <span>Terraform</span>
+            </button>
+
+            <button class="sticker" type="button" data-cat="data" data-tool="Apache Spark" data-note="Distributed data processing and large-scale ETL analytics pipelines." style="--x: 57%; --y: 26%; --rot: -5deg; --brand: #e25a1c;">
+              <img src="assets/icons/spark.svg" alt="" width="22" height="22">
+              <span>Apache Spark</span>
+            </button>
+
+            <button class="sticker" type="button" data-cat="ai" data-tool="LangGraph" data-note="Stateful multi-step AI agent orchestration, tool calling, and structured retrieval." style="--x: 73%; --y: 26%; --rot: 4deg; --brand: #0ea5e9;">
+              <img src="assets/icons/langgraph.svg" alt="" width="22" height="22">
+              <span>LangGraph</span>
+            </button>
+
+            <button class="sticker sticker--pill" type="button" data-cat="ai" data-tool="n8n" data-note="Visual workflow automation bridging webhooks, APIs, and agentic AI tasks." style="--x: 89%; --y: 26%; --rot: -6deg; --brand: #ea4b71;">
+              <img src="assets/icons/n8n.svg" alt="" width="22" height="22">
+              <span>n8n</span>
+            </button>
+
+            <!-- Row 3 -->
+            <button class="sticker" type="button" data-cat="code" data-tool="Rust" data-note="Systems programming exploration for fast, memory-safe CLI and backend utilities." style="--x: 10%; --y: 42%; --rot: -5deg; --brand: #ce422b;">
+              <img src="assets/icons/rust.svg" alt="" width="22" height="22">
+              <span>Rust</span>
+            </button>
+
+            <button class="sticker sticker--pill" type="button" data-cat="ai" data-tool="scikit-learn" data-note="Classical ML pipelines across classification, regression, and clustering repositories." style="--x: 26%; --y: 42%; --rot: 5deg; --brand: #f7931e;">
+              <img src="assets/icons/scikitlearn.svg" alt="" width="22" height="22">
+              <span>scikit-learn</span>
+            </button>
+
+            <button class="sticker sticker--pill" type="button" data-cat="code" data-tool="FastAPI" data-note="High-throughput Python APIs, auth flows, and clean OpenAPI-backed developer portals." style="--x: 42%; --y: 42%; --rot: -6deg; --brand: #009688;">
+              <img src="assets/icons/fastapi.svg" alt="" width="22" height="22">
+              <span>FastAPI</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="data" data-tool="Datadog" data-note="Production LLM observability, distributed traces, metrics, and operational alerting." style="--x: 58%; --y: 42%; --rot: 4deg; --brand: #632ca6;">
+              <img src="assets/icons/datadog.svg" alt="" width="22" height="22">
+              <span>Datadog</span>
+            </button>
+
+            <button class="sticker" type="button" data-cat="data" data-tool="MongoDB" data-note="Document database modeling for flexible application and event metadata." style="--x: 74%; --y: 42%; --rot: -4deg; --brand: #47a248;">
+              <img src="assets/icons/mongodb.svg" alt="" width="22" height="22">
+              <span>MongoDB</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="ai" data-tool="MCP" data-note="Model Context Protocol connectors linking LLMs to structured enterprise and dev tools." style="--x: 90%; --y: 42%; --rot: 6deg; --brand: #df5b36;">
+              <img src="assets/icons/mcp.svg" alt="" width="22" height="22">
+              <span>MCP</span>
+            </button>
+
+            <!-- Row 4 -->
+            <button class="sticker sticker--pill" type="button" data-cat="cloud" data-tool="Azure" data-note="High-availability data gateways, Foundry models, and Azure DevOps automation." style="--x: 11%; --y: 58%; --rot: 5deg; --brand: #0078d4;">
+              <img src="assets/icons/azure.svg" alt="" width="22" height="22">
+              <span>Azure</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="data" data-tool="OpenSearch" data-note="Search indexing, log analytics, and vector retrieval workloads." style="--x: 27%; --y: 58%; --rot: -5deg; --brand: #005eb8;">
+              <img src="assets/icons/opensearch.svg" alt="" width="22" height="22">
+              <span>OpenSearch</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="code" data-tool="Streamlit" data-note="Rapid interactive Python UI for agentic RAG prototypes in py-langchain." style="--x: 43%; --y: 58%; --rot: 4deg; --brand: #ff4b4b;">
+              <img src="assets/icons/streamlit.svg" alt="" width="22" height="22">
+              <span>Streamlit</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="data" data-tool="PostgreSQL" data-note="Relational data modeling plus pgvector embeddings for semantic search and RAG." style="--x: 57%; --y: 58%; --rot: -6deg; --brand: #4169e1;">
               <img src="assets/icons/postgresql.svg" alt="" width="22" height="22">
               <span>Postgres</span>
             </button>
 
-            <button class="sticker" type="button" data-cat="data" data-tool="BigQuery" data-note="Warehouse-scale SQL analytics, Parquet datasets, and cloud FinOps reporting." style="--x: 82%; --y: 84%; --rot: 5deg; --brand: #669df6;">
+            <button class="sticker" type="button" data-cat="data" data-tool="BigQuery" data-note="Warehouse-scale SQL analytics, Parquet datasets, and cloud FinOps reporting." style="--x: 73%; --y: 58%; --rot: 5deg; --brand: #669df6;">
               <img src="assets/icons/bigquery.svg" alt="" width="22" height="22">
               <span>BigQuery</span>
+            </button>
+
+            <button class="sticker sticker--pill" type="button" data-cat="code" data-tool="Java" data-note="Object-oriented software design and desktop/backend foundations." style="--x: 89%; --y: 58%; --rot: -5deg; --brand: #e76f00;">
+              <img src="assets/icons/java.svg" alt="" width="22" height="22">
+              <span>Java</span>
+            </button>
+
+            <!-- Row 5 -->
+            <button class="sticker" type="button" data-cat="cloud" data-tool="Chef" data-note="Cookbook-driven configuration management for enterprise application nodes." style="--x: 10%; --y: 74%; --rot: -6deg; --brand: #f09820;">
+              <img src="assets/icons/chef.svg" alt="" width="22" height="22">
+              <span>Chef</span>
+            </button>
+
+            <button class="sticker sticker--pill" type="button" data-cat="ai" data-tool="PyTorch" data-note="Deep learning and computer vision classifiers (AlexNet, ResNet, VGG) in my ML repos." style="--x: 26%; --y: 74%; --rot: 4deg; --brand: #ee4c2c;">
+              <img src="assets/icons/pytorch.svg" alt="" width="22" height="22">
+              <span>PyTorch</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="cloud" data-tool="Ansible" data-note="Agentless infrastructure automation, playbooks, and fleet configuration." style="--x: 42%; --y: 74%; --rot: -5deg; --brand: #ee0000;">
+              <img src="assets/icons/ansible.svg" alt="" width="22" height="22">
+              <span>Ansible</span>
+            </button>
+
+            <button class="sticker" type="button" data-cat="cloud" data-tool="Docker" data-note="Reproducible container environments for microservices, streaming stacks, and AI tools." style="--x: 58%; --y: 74%; --rot: 6deg; --brand: #2496ed;">
+              <img src="assets/icons/docker.svg" alt="" width="22" height="22">
+              <span>Docker</span>
+            </button>
+
+            <button class="sticker sticker--pill" type="button" data-cat="data" data-tool="Kibana" data-note="Real-time log exploration and visualization dashboards paired with kafka-elk." style="--x: 74%; --y: 74%; --rot: -4deg; --brand: #f04e98;">
+              <img src="assets/icons/kibana.svg" alt="" width="22" height="22">
+              <span>Kibana</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="code" data-tool="Bash" data-note="Shell scripting for Linux hardening, developer automation, and iac-box provisioning." style="--x: 90%; --y: 74%; --rot: 5deg; --brand: #4eaa25;">
+              <img src="assets/icons/bash.svg" alt="" width="22" height="22">
+              <span>Bash</span>
+            </button>
+
+            <!-- Row 6 -->
+            <button class="sticker sticker--pill" type="button" data-cat="cloud" data-tool="Linux" data-note="Enterprise Linux administration, security baseline hardening, and cloud runtimes." style="--x: 11%; --y: 90%; --rot: 4deg; --brand: #fcc624;">
+              <img src="assets/icons/linux.svg" alt="" width="22" height="22">
+              <span>Linux</span>
+            </button>
+
+            <button class="sticker" type="button" data-cat="cloud" data-tool="Vagrant" data-note="Reproducible local Ubuntu IaC development boxes built in my iac-box repository." style="--x: 27%; --y: 90%; --rot: -5deg; --brand: #1868f2;">
+              <img src="assets/icons/vagrant.svg" alt="" width="22" height="22">
+              <span>Vagrant</span>
+            </button>
+
+            <button class="sticker sticker--tag" type="button" data-cat="code" data-tool="Django" data-note="Full-stack Python web applications, ORM modeling, and admin-backed APIs." style="--x: 43%; --y: 90%; --rot: 5deg; --brand: #44b78b;">
+              <img src="assets/icons/django.svg" alt="" width="22" height="22">
+              <span>Django</span>
+            </button>
+
+            <button class="sticker sticker--pill" type="button" data-cat="ai" data-tool="CrewAI" data-note="Multi-agent role-based orchestration for collaborative AI workflows." style="--x: 57%; --y: 90%; --rot: -6deg; --brand: #ff5a50;">
+              <img src="assets/icons/crewai.svg" alt="" width="22" height="22">
+              <span>CrewAI</span>
+            </button>
+
+            <button class="sticker" type="button" data-cat="data" data-tool="Apache Kafka" data-note="Real-time event producers and consumers driving streaming pipelines in kafka-elk." style="--x: 73%; --y: 90%; --rot: 4deg; --brand: #e85d04;">
+              <img src="assets/icons/kafka.svg" alt="" width="22" height="22">
+              <span>Kafka</span>
+            </button>
+
+            <button class="sticker" type="button" data-cat="code" data-tool="React" data-note="Interactive web interfaces for internal portals, dashboards, and developer tooling." style="--x: 89%; --y: 90%; --rot: -5deg; --brand: #06b6d4;">
+              <img src="assets/icons/react.svg" alt="" width="22" height="22">
+              <span>React</span>
             </button>
           </div>
 
@@ -587,7 +641,6 @@
         <div class="contact__links">
           <a class="button button--filled" href="mailto:thilak.jayachandran@gmail.com">Email me <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://r1702rsvuerzrlnq.public.blob.vercel-storage.com/resume/Thilak_Jayachandran_Resume-pw0PWPM5F3oDolDyuEZvaOzuMX6Xln.pdf" target="_blank" rel="noreferrer">Resume <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="https://r1702rsvuerzrlnq.public.blob.vercel-storage.com/resume/Thilak_Jayachandran_Resume-pw0PWPM5F3oDolDyuEZvaOzuMX6Xln.pdf?download=1" download="Thilak_Jayachandran_Resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="https://www.linkedin.com/in/ka1iht" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="https://github.com/ka1iht" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
         </div>
@@ -599,6 +652,6 @@
       <span><a class="footer-link" href="blog/rss.xml">RSS</a> · Made with ❤️ Using GitHub Pages, Qwen and Gemini Neon.</span>
     </footer>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>
